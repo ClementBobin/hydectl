@@ -22,5 +22,13 @@
     "repo": "nixpkgs",
     "rev": "3ed67ec0a4d3c7ab4ae1f04f8ee8df07bfa506a2",
     "type": "github"
+  },
+  "src": {
+    "lastModified": 1766532934,
+    "narHash": "sha256-IbfV9+eCgmT0KGa0u1ttxRMfelQbpCihMG5kLV7rzqU=",
+    "owner": "HyDE-Project",
+    "repo": "hydectl",
+    "rev": "3d0b7a5ee791195c906dbb9847b56ec06ff3115b",
+    "type": "github"
   }
 }
