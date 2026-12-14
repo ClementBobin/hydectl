@@ -1,4 +1,5 @@
-bin
-hydectl
-result/
+/bin/
+/hydectl
+result
+result-*
 .direnv/
