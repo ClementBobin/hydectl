@@ -1,7 +1,6 @@
-{ self, ... }:
+{ inputs, ... }:
 let
-  version = self.shortRev or self.dirtyShortRev or "dev";
-  build = pkgs: pkgs.callPackage ./_package.nix { inherit version; };
+  build = pkgs: pkgs.callPackage ./_package.nix { inherit (inputs) src; };
 in
 {
   perSystem =

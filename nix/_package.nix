@@ -1,23 +1,14 @@
 {
   lib,
   buildGoModule,
-  version ? "dev",
+  version ? "unstable",
+  src,
 }:
 buildGoModule {
   pname = "hydectl";
   inherit version;
 
-  # Only what the build reads, so editing docs or Nix files does not rebuild it.
-  src = lib.fileset.toSource {
-    root = ../.;
-    fileset = lib.fileset.unions [
-      ../cmd
-      ../internal
-      ../main.go
-      ../go.mod
-      ../go.sum
-    ];
-  };
+  inherit src;
 
   vendorHash = "sha256-jKOE/7ayBc9lTPf8vxYUA+sFj8KeSrYuQVJNC633dYo=";
   proxyVendor = true;
@@ -26,7 +17,7 @@ buildGoModule {
 
   meta = {
     description = "Command line tool for HyDE";
-    homepage = "https://github.com/ClementBobin/hydectl";
+    homepage = "https://github.com/HyDE-Project/hydectl";
     license = lib.licenses.gpl3Only;
     mainProgram = "hydectl";
     platforms = lib.platforms.linux;
