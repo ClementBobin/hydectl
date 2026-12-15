@@ -1,26 +1,15 @@
 {
-  description = "A Nix flake for hydectl";
+  description = "hydectl, a command line tool for HyDE";
 
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-  };
-
+  # Inputs are pinned by tack (.tack/pins.toml), so there is no flake.lock.
+  # Every file under ./nix is a flake-parts module, imported by import-tree.
+  # Paths containing "/_" are skipped.
   outputs =
-    { self, nixpkgs }:
-    {
-      packages.x86_64-linux.default = nixpkgs.legacyPackages.x86_64-linux.buildGoModule {
-        pname = "hydectl";
-        version = "unstable"; # You might want to get this from git or a file
-        src = ./.;
-        vendorHash = "sha256-jKOE/7ayBc9lTPf8vxYUA+sFj8KeSrYuQVJNC633dYo="; # Replace with actual hash
-        proxyVendor = true;
+    { self, ... }@args:
+    let
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; } // {
+        inherit self;
       };
-
-      devShells.x86_64-linux.default = nixpkgs.legacyPackages.x86_64-linux.mkShell {
-        packages = with nixpkgs.legacyPackages.x86_64-linux; [
-          go
-          direnv
-        ];
-      };
-    };
+    in
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./nix);
 }
