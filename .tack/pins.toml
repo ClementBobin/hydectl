@@ -10,7 +10,6 @@ url = "github:NixOS/nixpkgs/nixos-26.11"
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
-follows = { nixpkgs-lib = "nixpkgs" }
 
 [inputs.import-tree]
 url = "github:denful/import-tree"
